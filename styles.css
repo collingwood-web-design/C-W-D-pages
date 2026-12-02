@@ -2239,6 +2239,8 @@ a.service-more .service-more-arrow {
 .gfx-logos {
   padding-top: 3.25rem;
   padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
   background:
     radial-gradient(ellipse 70% 45% at 10% 0%, rgba(196, 18, 26, 0.04), transparent 55%),
     var(--fog);
@@ -2246,6 +2248,7 @@ a.service-more .service-more-arrow {
 
 .gfx-logos-intro {
   margin-bottom: 2rem;
+  padding-inline: 1.25rem;
 }
 
 .gfx-logo-grid {
