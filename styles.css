@@ -2724,6 +2724,16 @@ a.service-more .service-more-arrow {
   position: relative;
 }
 
+.gfx-art-grid--tiles .gfx-apps-tile--video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  background: #e8e8e8;
+}
+
 .gfx-art-grid--tiles .gfx-apps-tile--span2 img {
   position: absolute;
   inset: 0;
