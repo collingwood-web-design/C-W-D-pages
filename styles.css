@@ -2481,14 +2481,6 @@ a.service-more .service-more-arrow {
   animation: ddq-pin-bob 2.4s ease-in-out infinite;
 }
 
-/* Walker: mirrored so it faces right (up the hill); mirror pivots on its front foot so the foot stays on the edge */
-.gfx-logo-tile .ddq-logo .ddq-walker {
-  transform-box: view-box;
-  transform-origin: 567px 644px;
-  transform: scale(-1, 1);
-  animation: ddq-walker-climb 14s linear infinite;
-}
-
 .gfx-logo-tile .ddq-logo .ddq-swoosh {
   animation: ddq-swoosh-glow 3.2s ease-in-out infinite;
 }
@@ -2499,26 +2491,6 @@ a.service-more .service-more-arrow {
   50% { transform: translateY(-6px); }
 }
 
-/* Walker (facing right) walks the wave edge from the left crest, down into the valley, and up the right side; feet stay on the edge; then fades and loops */
-@keyframes ddq-walker-climb {
-  0% { transform: translate(-547px, -100px) scale(-1, 1); opacity: 0; }
-  2% { transform: translate(-547px, -100px) scale(-1, 1); opacity: 1; }
-  7.1% { transform: translate(-477px, -100.5px) scale(-1, 1); }
-  13.2% { transform: translate(-417px, -94px) scale(-1, 1); }
-  19.4% { transform: translate(-357px, -85.5px) scale(-1, 1); }
-  27.7% { transform: translate(-277px, -64px) scale(-1, 1); }
-  36.2% { transform: translate(-197px, -43.5px) scale(-1, 1); }
-  44.6% { transform: translate(-117px, -19px) scale(-1, 1); }
-  53% { transform: translate(-37px, -1.5px) scale(-1, 1); }
-  56.6% { transform: translate(-2px, 7px) scale(-1, 1); }
-  59.6% { transform: translate(28px, 1.5px) scale(-1, 1); }
-  65.4% { transform: translate(83px, -9px) scale(-1, 1); }
-  71.6% { transform: translate(143px, -25.5px) scale(-1, 1); }
-  80% { transform: translate(223px, -44px) scale(-1, 1); opacity: 1; }
-  88% { transform: translate(223px, -44px) scale(-1, 1); opacity: 0; }
-  100% { transform: translate(-547px, -100px) scale(-1, 1); opacity: 0; }
-}
-
 @keyframes ddq-swoosh-glow {
   0%,
   100% { opacity: 0.8; }
@@ -2527,7 +2499,6 @@ a.service-more .service-more-arrow {
 
 @media (prefers-reduced-motion: reduce) {
   .gfx-logo-tile .ddq-logo .ddq-pin,
-  .gfx-logo-tile .ddq-logo .ddq-walker,
   .gfx-logo-tile .ddq-logo .ddq-swoosh {
     animation: none;
   }
