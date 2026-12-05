@@ -7929,6 +7929,23 @@ h1.contact-aside-title {
   z-index: 0;
 }
 
+/* Soft darkening so the compass rings read against the bright scene */
+.impact-dial__stage::after {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(0, 0, 0, 0.28) 42%,
+    rgba(0, 0, 0, 0.12) 68%,
+    transparent 82%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
 .impact-dial__svg {
   position: absolute;
   inset: 0;
@@ -8043,6 +8060,32 @@ h1.contact-aside-title {
 
 .impact-dial__lede-accent {
   color: #fff;
+}
+
+.impact-dial__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.75rem;
+  padding: 0.9rem 1.55rem;
+  border: 1.5px solid #fff;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.impact-dial__btn:hover,
+.impact-dial__btn:focus-visible {
+  background: #fff;
+  color: var(--black);
+  border-color: #fff;
+  outline: none;
 }
 
 .impact-dial__cta {
