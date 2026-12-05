@@ -7836,7 +7836,7 @@ h1.contact-aside-title {
 /* Home impact dial — cinematic Collingwood scene + animated compass */
 .impact-dial {
   position: relative;
-  min-height: clamp(36rem, 78vw, 52rem);
+  min-height: clamp(36rem, 78vw, 56rem);
   background: #050505;
   color: #fff;
   overflow: hidden;
@@ -7856,7 +7856,18 @@ h1.contact-aside-title {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 58% center;
+  /* Bias up so the globe crown isn't cropped on wide/short cover frames */
+  object-position: 55% 18%;
+}
+
+@media (min-width: 1400px) {
+  .impact-dial {
+    min-height: clamp(40rem, 52vw, 60rem);
+  }
+
+  .impact-dial__scene img {
+    object-position: 52% 12%;
+  }
 }
 
 /* Soft left scrim so copy stays readable over the bright elevator */
