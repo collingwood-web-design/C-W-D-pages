@@ -403,8 +403,14 @@ ul {
 }
 
 /* Keep open tip panels above hanging case-study mockups + the next band */
-.has-sticky-hero #main > .wd-selected:has(.wd-pulse-tip__btn[aria-expanded="true"]) {
-  z-index: 4;
+.has-sticky-hero #main > .wd-selected:has(.wd-pulse-tip__btn[aria-expanded="true"]),
+.has-sticky-hero #main > .wd-selected:has(.wd-pulse-tip:hover) {
+  z-index: 5;
+}
+
+.wd-selected-item:has(.wd-pulse-tip__btn[aria-expanded="true"]),
+.wd-selected-item:has(.wd-pulse-tip:hover) {
+  z-index: 6;
 }
 
 /*
@@ -3532,6 +3538,7 @@ a.service-more .service-more-arrow {
 .wd-selected-item {
   min-width: 0;
   position: relative;
+  overflow: visible;
 }
 
 .wd-selected-meta {
@@ -3539,10 +3546,15 @@ a.service-more .service-more-arrow {
   align-items: center;
   gap: 0.65rem;
   margin-top: 0.9rem;
+  position: relative;
+  z-index: 1;
+  overflow: visible;
 }
 
 .wd-selected-meta .wd-selected-name {
   margin: 0;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .wd-selected-name {
@@ -3558,6 +3570,7 @@ a.service-more .service-more-arrow {
 .wd-pulse-tip {
   position: relative;
   flex-shrink: 0;
+  z-index: 2;
 }
 
 .wd-pulse-tip__btn {
@@ -3711,10 +3724,18 @@ a.service-more .service-more-arrow {
   transform: none;
 }
 
-/* “Your site could be next” — third tile in the last work row */
-.wd-selected-next {
-  grid-column: span 1;
-  align-self: stretch;
+/* “Your site could be next” — booking CTA band below selected work */
+.wd-next-band {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  padding: 0.5rem 0 clamp(2.5rem, 6vw, 4rem);
+}
+
+.wd-next-band > .section-inner {
+  max-width: none;
+  width: 100%;
+  padding: 0;
 }
 
 .wd-next-slot {
@@ -3723,6 +3744,33 @@ a.service-more .service-more-arrow {
   height: 100%;
   text-decoration: none;
   color: inherit;
+}
+
+.wd-next-slot--band {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.wd-next-slot--band .wd-next-slot__frame {
+  aspect-ratio: auto;
+  min-height: 14.5rem;
+  height: clamp(14.5rem, 26vw, 19rem);
+  background-size: cover, auto, auto, 95%;
+  background-position: center, center, center, 88% 45%;
+}
+
+.wd-next-slot--band .wd-next-slot__stage {
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1.35rem clamp(1.25rem, 4vw, 2.5rem);
+  max-width: 36rem;
+}
+
+.wd-next-slot--band .wd-next-slot__meta {
+  width: min(100%, var(--max));
+  margin-inline: auto;
+  padding-inline: 1.25rem;
 }
 
 .wd-next-slot__frame {
@@ -3937,13 +3985,16 @@ a.service-more .service-more-arrow {
 }
 
 @media (max-width: 960px) {
-  .wd-selected-next {
-    grid-column: span 1;
-  }
-
   .wd-next-slot__frame {
     aspect-ratio: 1231 / 988;
     min-height: 0;
+  }
+
+  .wd-next-slot--band .wd-next-slot__frame {
+    height: clamp(13.5rem, 48vw, 17rem);
+    min-height: 13.5rem;
+    background-size: cover, auto, auto, 130%;
+    background-position: center, center, center, 72% 42%;
   }
 }
 
